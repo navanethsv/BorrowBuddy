@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 // Returns an axios instance with the base API URL
 const api = axios.create({
@@ -39,4 +40,5 @@ export function readImageFile(file, onLoad, onError) {
   reader.readAsDataURL(file);
 }
 
-export default api;
+export default API_BASE_URL;
+
