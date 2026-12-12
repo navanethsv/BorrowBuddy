@@ -40,5 +40,6 @@ export function readImageFile(file, onLoad, onError) {
   reader.readAsDataURL(file);
 }
 
-export default API_BASE_URL;
+export { API_BASE_URL };
+export default api;
 
