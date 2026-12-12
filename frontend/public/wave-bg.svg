@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ribbonDarkLavender" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#121316" stop-opacity="0.92" />
+      <stop offset="52%" stop-color="#6d28d9" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.82" />
+    </linearGradient>
+    <linearGradient id="ribbonLavender" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.68" />
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="ribbonYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#c084fc" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#121316" stop-opacity="0.78" />
+    </linearGradient>
+  </defs>
+
+  <!-- White background both above and below the diagonal wave -->
+  <rect width="1440" height="900" fill="#ffffff" />
+
+  <!-- Slim diagonal wave ribbon 1: Charcoal to Electric Lavender -->
+  <path
+    d="M0,470 C340,360 610,515 950,320 C1160,200 1310,210 1440,115
+       L1440,215 C1300,305 1150,295 940,415 C600,605 330,455 0,560 Z"
+    fill="url(#ribbonDarkLavender)"
+  />
+
+  <!-- Slim diagonal wave ribbon 2: Electric Lavender translucent overlap -->
+  <path
+    d="M0,515 C310,590 620,335 940,395 C1170,438 1310,245 1440,185
+       L1440,265 C1305,325 1165,515 935,470 C615,410 305,660 0,585 Z"
+    fill="url(#ribbonLavender)"
+  />
+
+  <!-- Slim diagonal wave ribbon 3: Lemon Yellow translucent accent -->
+  <path
+    d="M0,550 C360,490 640,485 970,355 C1180,272 1320,255 1440,210
+       L1440,270 C1315,315 1175,332 965,415 C635,545 355,550 0,608 Z"
+    fill="url(#ribbonYellow)"
+  />
+</svg>

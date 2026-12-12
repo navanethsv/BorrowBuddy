@@ -1,0 +1,82 @@
+/* Theme Variables: White Page Background + Diagonal Wave + Charcoal/Yellow/Lavender Components */
+:root {
+  /* Page & Component Surfaces */
+  --bg-page: #ffffff;
+  --bg-main: #121316;
+  --bg-surface: #1b1d22;
+  --bg-elevated: #24272d;
+  --border-color: #2e3138;
+
+  /* Accents */
+  --accent-yellow: #fde047;
+  --accent-yellow-soft: #facc15;
+  --accent-lavender: #c084fc;
+  --accent-lavender-deep: #7e22ce;
+  --accent-lavender-hover: #a855f7;
+
+  /* Text Colors */
+  --text-on-white: #121316;
+  --text-on-white-muted: #4a4d57;
+  --text-primary: #fefce8;
+  --text-secondary: #e2d4f5;
+  --text-muted: #9b93ad;
+  --text-on-yellow: #121316;
+  --text-on-lavender: #121316;
+
+  /* Wave, Gradient & Glow Helpers */
+  --bg-site-waves: url('/wave-bg.svg');
+  --heading-gradient: linear-gradient(
+    90deg,
+    var(--accent-yellow) 0%,
+    #f5f3ff 48%,
+    var(--accent-lavender) 100%
+  );
+  --heading-gradient-on-white: linear-gradient(
+    90deg,
+    var(--bg-main) 0%,
+    var(--accent-lavender-deep) 100%
+  );
+  --hero-gradient: linear-gradient(
+    135deg,
+    rgba(253, 224, 71, 0.08) 0%,
+    rgba(27, 29, 34, 0.96) 52%,
+    rgba(192, 132, 252, 0.12) 100%
+  );
+
+  --yellow-tint: rgba(253, 224, 71, 0.14);
+  --yellow-border-soft: rgba(253, 224, 71, 0.4);
+  --lavender-tint: rgba(192, 132, 252, 0.16);
+  --lavender-border-soft: rgba(192, 132, 252, 0.45);
+  --lavender-text-soft: #d8b4fe;
+
+  --shadow-card: 0 10px 26px rgba(18, 19, 22, 0.18);
+  --shadow-card-hover: 0 14px 32px rgba(18, 19, 22, 0.28),
+    0 0 18px rgba(253, 224, 71, 0.2);
+  --glow-yellow: 0 0 16px rgba(253, 224, 71, 0.35);
+  --glow-yellow-ring: 0 0 0 3px rgba(253, 224, 71, 0.28);
+  --glow-lavender-ring: 0 0 0 3px rgba(192, 132, 252, 0.28);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-script: 'Satisfy', cursive;
+  --font-hand: 'Caveat', cursive;
+
+  /* Spacing Scale (4/8/12/16/24/32/48px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
