@@ -20,6 +20,42 @@ app.get('/', function (req, res) {
   res.json({ message: 'BorrowBuddy API is running' });
 });
 
+let connectionPromise = null;
+
+// Connects to MongoDB once and reuses the active connection across serverless invocations
+async function connectToDatabase() {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (!process.env.MONGO_URI) {
+    throw new Error('Missing MONGO_URI environment variable');
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGO_URI)
+      .catch(function (error) {
+        connectionPromise = null;
+        throw error;
+      });
+  }
+
+  await connectionPromise;
+  return mongoose.connection;
+}
+
+// Ensure MongoDB is connected before handling API requests (needed on Vercel/serverless)
+app.use('/api', async function (req, res, next) {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (error) {
+    console.error('Database connection failed:', error.message);
+    res.status(500).json({ message: 'Database connection failed.' });
+  }
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/requests', requestRoutes);
@@ -32,7 +68,7 @@ async function startServer() {
   }
 
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await connectToDatabase();
     console.log('Connected to MongoDB');
 
     const port = process.env.PORT || 5000;
